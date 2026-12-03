@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1114">
+<title>Gent wird 37</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Renn-Look: Carbon-Dunkel, Curb-Rot/Weiß, Signalgelb. Kein Pastell. */
+:root{color-scheme:dark;
+  --bg:#0f1114;--bg2:#15181d;--panel:#1d2127;--line:#2c3139;--ink:#f3f4f6;--muted:#a3abb6;
+  --yellow:#ffd400;--red:#e10600;--white:#ffffff;--black:#0b0c0e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Titillium Web",system-ui,sans-serif;overflow-x:clip}
+.carbon{background-color:var(--bg);background-image:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 3px,transparent 3px 8px),
+  repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 3px,transparent 3px 8px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+header.band{overflow:hidden}
+p,blockquote,.tl strong{text-wrap:pretty}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Russo One","Titillium Web",sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0;text-align:center}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:20px}
+h2 em{font-style:normal;color:var(--yellow)}
+p{max-width:65ch}
+.curb{height:12px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,var(--white) 28px 56px)}
+.chk{height:14px;background:repeating-conic-gradient(var(--white) 0 25%,var(--black) 0 50%) 0 0/14px 14px}
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,3vw,48px);align-items:center;max-width:1240px;margin:0 auto}
+.hero>div:first-child{position:relative;z-index:1}
+.name{font-size:clamp(72px,14vw,160px);color:var(--white);letter-spacing:.01em}
+.name span{color:var(--yellow)}
+.age{font-size:clamp(26px,3.6vw,40px);margin-top:8px;color:var(--yellow)}
+.lead{font-size:18px;margin:18px 0 22px;color:#dfe3e8}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:700;font-size:17px;min-height:46px;padding:10px 22px;border-radius:10px;border:2px solid var(--yellow);background:var(--yellow);color:var(--black);cursor:pointer;transition:transform .15s;letter-spacing:.01em}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+button:hover{transform:translateY(-2px)}
+button:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+.mhint{font-size:15px;margin:12px 0 0;color:var(--muted)}
+button.link{background:none;border:0;padding:0;min-height:0;font-size:inherit;font-weight:700;color:var(--yellow);text-decoration:underline;text-underline-offset:3px}
+button.link:hover{transform:none}
+button.link:disabled{text-decoration:none;cursor:default;color:var(--muted)}
+.cakebox{position:relative;aspect-ratio:400/370;width:100%}
+.cakebox svg,.cakebox canvas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* Sticker: Kopf ragt oben über den Kreis */
+.badge{position:relative;aspect-ratio:1}
+.badge::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side,var(--yellow) 92.5%,var(--black) 93.5%);box-shadow:0 0 0 2px var(--white),0 8px 0 2px rgba(0,0,0,.45)}
+.badge img{position:absolute;left:0;bottom:0;width:100%;height:auto;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 1.5px 0 #fff)}
+.sticker{position:absolute;top:12%;right:1%;width:27%;transform:rotate(7deg);z-index:2}
+/* Startampel über der Torte */
+.gantry{position:absolute;top:1%;left:3%;display:flex;gap:clamp(5px,1.2vw,9px);padding:clamp(6px,1.2vw,10px);background:var(--black);border:2px solid var(--line);border-radius:10px;z-index:2}
+.gantry i{display:block;width:clamp(13px,3vw,22px);aspect-ratio:1;border-radius:50%;background:#3b0c0a;box-shadow:inset 0 0 0 2px #000}
+.gantry i.on{background:#ff2a1a;box-shadow:0 0 14px 2px rgba(255,42,26,.85),inset 0 0 0 2px #7a0a05}
+#hold{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;min-width:13.5em;max-width:100%}
+#hold::before{content:"";position:absolute;inset:0;width:calc(var(--p,0)*100%);background:var(--red);z-index:0}
+#hold span{position:relative;z-index:1}
+#hold:disabled{cursor:default;transform:none;opacity:.85}
+.count{font-variant-numeric:tabular-nums}
+.wish{min-height:1.6em;font-weight:700;font-size:19px;margin-top:14px;color:var(--yellow)}
+.lyric{min-height:1.5em;margin:4px 0 0;font-family:"Russo One",sans-serif;font-size:clamp(20px,2.6vw,26px);color:var(--muted)}
+.lyric b{font-weight:400;color:var(--white)}
+.rays{position:absolute;inset:-6%;z-index:-1}
+/* Telemetrie */
+.stats{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{background:var(--panel);border-radius:14px;padding:20px;border-left:4px solid var(--red);container-type:inline-size}
+.stat b{display:block;font-family:"Russo One",sans-serif;font-weight:400;font-size:clamp(18px,11.5cqi,40px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--yellow)}
+.stat span{font-size:16px;color:#dfe3e8}
+.note{font-size:14px;margin-top:14px;color:var(--muted)}
+.next{font-size:19px;font-weight:600;margin:0 0 20px}
+/* Restrunden bis zur 40 */
+.rest{background:var(--bg)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.rbig{font-family:"Russo One",sans-serif;font-size:clamp(64px,12vw,132px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rbig small{display:block;font-family:"Titillium Web",sans-serif;font-weight:700;font-size:20px;margin-top:8px;color:var(--yellow)}
+.rlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rlist li{display:flex;justify-content:space-between;gap:12px;background:var(--panel);border-radius:12px;padding:12px 16px}
+.rlist b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--yellow)}
+.rbar{height:16px;border-radius:999px;background:var(--panel);border:2px solid var(--line);overflow:hidden;margin-top:16px}
+.rbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--white) 14px 28px)}
+@media(max-width:600px){.rgrid{grid-template-columns:1fr}}
+/* Spiel */
+.game{background:var(--bg2)}
+.gbox{position:relative;aspect-ratio:16/6.4;border-radius:16px;overflow:hidden;border:3px solid var(--line);box-shadow:0 10px 0 var(--black);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#gstart{position:absolute;left:50%;top:84%;transform:translate(-50%,-50%);z-index:2;white-space:nowrap}
+#gstart:hover{transform:translate(-50%,-50%) translateY(-2px)}
+#gstart[hidden]{display:none}
+.gbox canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){.gbox{aspect-ratio:4/3.4}}
+/* Zeitleiste */
+.year{background:var(--bg)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:18px;padding:16px 0;border-top:2px dashed var(--line)}
+.tl li.me{background:var(--yellow);color:var(--black);border-radius:12px;padding:16px 18px;border:0;margin:6px -18px}
+.tl time{font-family:"Russo One",sans-serif;font-size:20px;white-space:nowrap;color:var(--yellow)}
+.tl li.me time{color:var(--black)}
+.tl strong{display:block;font-size:18px}
+.tl p{margin:2px 0 0;color:var(--muted)}
+.tl li.me p{color:#2a2d33}
+/* Funkspruch */
+.card{background:var(--bg2)}
+.gc{max-width:760px;margin:0 auto;background:var(--panel);border-radius:16px;padding:clamp(22px,4vw,44px);border-left:6px solid var(--yellow);box-shadow:0 10px 0 var(--black)}
+.gc .radio{font-family:"Russo One",sans-serif;font-size:14px;letter-spacing:.12em;color:var(--red);margin:0 0 10px}
+.gc blockquote{font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 22px;min-height:3.9em}
+.copied{font-size:15px;margin-left:6px;align-self:center;color:var(--muted)}
+footer{padding:28px max(5vw,16px);font-size:15px;text-align:center;text-wrap:balance;color:var(--muted)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+@media(max-width:600px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:0}.hero>div:first-child{display:contents}
+  .name,.age,.btns,.mhint,.wish,.lead{position:relative;z-index:1}
+  .name{order:2}.age{order:3}.cakebox{order:4;max-width:420px;width:100%;margin:12px auto 4px}
+  .btns{order:5}.mhint{order:5;text-align:center}.lyric{order:7;text-align:center}.hero .btns>button{flex:1 1 auto;white-space:nowrap;font-size:16px;padding-inline:14px;min-width:0}.wish{order:7;text-align:center}.lead{order:8}
+  .tl li{grid-template-columns:1fr;gap:2px}.tl li.me{margin:6px 0}}
+/* Startbildschirm */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(circle at 50% 40%,rgba(255,212,0,.18) 0,transparent 55%),var(--bg);text-align:center;transition:opacity .45s,visibility .45s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .inner{display:grid;justify-items:center;gap:14px;max-width:640px;width:100%}
+#splash .badge{width:min(46vw,200px);margin-top:18%;animation:wob 2.4s ease-in-out infinite}
+#splash .big{font-size:clamp(40px,11vw,72px);color:var(--white)}
+#splash .big span{color:var(--yellow)}
+#splash button{font-size:20px;min-height:58px;padding:12px 30px;box-shadow:0 6px 0 #8a7300}
+#splash p{margin:0;font-size:16px;color:var(--muted)}
+#splash .chk{width:100%;max-width:300px;border-radius:3px}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){button{transition:none}#splash .badge{animation:none}#splash{transition:none}}
+</style>
+</head>
+<body class="carbon">
+<div id="splash" class="carbon" role="dialog" aria-modal="true" aria-labelledby="splashT">
+  <div class="inner">
+    <div class="badge"><img src="gent-karikatur.webp" alt="" width="440" height="582"></div>
+    <h1 class="big" id="splashT">Gent wird <span>37!</span></h1>
+    <div class="chk" aria-hidden="true"></div>
+    <button id="party">Motor starten 🏁</button>
+    <p>mit Ständchen – Ton an 🎵</p>
+  </div>
+</div>
+<canvas id="fx"></canvas>
+
+<header class="band carbon">
+  <div class="hero">
+    <div>
+      <h1 class="name">Gent<span>.</span></h1>
+      <h2 class="age" id="ageLine">wird heute 37!</h2>
+      <p class="lead">Geboren an einem Sonntag – dem perfekten Renntag. Auf der Torte stehen 37 Kerzen: Halte den Knopf 3 Sekunden gedrückt, bis alle fünf Startlichter brennen – dann heißt es Lights out! Wer zu früh loslässt, erlebt Trickkerzen.</p>
+      <div class="btns">
+        <button id="hold" aria-describedby="wish"><span id="holdTxt">Halten zum Auspusten</span></button>
+        <button class="ghost" id="relight">Neu anzünden</button>
+        <button class="ghost" id="song" aria-pressed="false">Ständchen spielen</button>
+      </div>
+      <p class="mhint">🎤 Tipp: Du kannst auch echt pusten – <button class="link" id="mic">Mikrofon einschalten</button></p>
+      <p class="wish" id="wish" aria-live="polite"></p>
+      <p class="lyric" id="lyric" aria-hidden="true"></p>
+    </div>
+    <div class="cakebox" id="cake">
+      <svg viewBox="0 0 400 370" aria-hidden="true">
+        <defs>
+          <linearGradient id="ck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f5f7"/><stop offset="1" stop-color="#c9ced6"/></linearGradient>
+          <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f37"/><stop offset="1" stop-color="#16191e"/></linearGradient>
+          <pattern id="curbP" width="24" height="18" patternUnits="userSpaceOnUse"><rect width="12" height="18" fill="#e10600"/><rect x="12" width="12" height="18" fill="#ffffff"/></pattern>
+          <pattern id="chkP" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#0b0c0e"/><rect width="6" height="6" fill="#ffffff"/><rect x="6" y="6" width="6" height="6" fill="#ffffff"/></pattern>
+        </defs>
+        <g id="rays" opacity=".5"></g>
+        <ellipse cx="200" cy="347" rx="178" ry="20" fill="#000" opacity=".5"/>
+        <ellipse cx="200" cy="330" rx="170" ry="22" fill="#2c3139" stroke="#8d96a3" stroke-width="3"/>
+        <!-- untere Etage -->
+        <rect x="55" y="225" width="290" height="100" rx="18" fill="url(#ck)" stroke="#0b0c0e" stroke-width="3"/>
+        <rect x="56.5" y="244" width="287" height="18" fill="url(#curbP)"/>
+        <line x1="56.5" y1="244" x2="343.5" y2="244" stroke="#0b0c0e" stroke-width="2"/>
+        <line x1="56.5" y1="262" x2="343.5" y2="262" stroke="#0b0c0e" stroke-width="2"/>
+        <text x="200" y="304" text-anchor="middle" font-family="Russo One, sans-serif" font-size="30" fill="#0b0c0e">#247</text>
+        <ellipse cx="200" cy="226" rx="145" ry="22" fill="#2a2f37" stroke="#0b0c0e" stroke-width="3"/>
+        <!-- obere Etage -->
+        <rect x="100" y="160" width="200" height="70" rx="14" fill="url(#cb)" stroke="#0b0c0e" stroke-width="3"/>
+        <rect x="101.5" y="182" width="197" height="12" fill="url(#chkP)"/>
+        <rect x="101.5" y="206" width="197" height="5" fill="#ffd400"/>
+        <ellipse cx="200" cy="160" rx="100" ry="15" fill="#ffd400" stroke="#0b0c0e" stroke-width="3"/>
+      </svg>
+      <canvas id="candles" role="img" aria-label="Geburtstagstorte mit 37 brennenden Kerzen"></canvas>
+      <div class="gantry" id="gantry" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="badge sticker" role="img" aria-label="Gent als Karikatur im Rennoverall mit Startnummer 247"><img src="gent-karikatur.webp" alt="" width="440" height="582"></div>
+    </div>
+  </div>
+</header>
+
+<div class="curb" aria-hidden="true"></div>
+
+<section class="band stats">
+  <div class="wrap">
+    <h2>Gents <em>Telemetrie</em></h2>
+    <p class="next" id="next"></p>
+    <div class="grid" id="grid"></div>
+    <p class="note">Läuft live mit. Monza-Runden geschätzt mit einer GT3-Rundenzeit von 1:48 auf 5,793 km – rund um die Uhr, seit der Geburt.</p>
+  </div>
+</section>
+
+<section class="band rest carbon">
+  <div class="wrap">
+    <h2>Restrunden bis zur <em>40</em></h2>
+    <div class="rgrid">
+      <div>
+        <div class="rbig" id="rDays">–<small>Tage bis zur 40</small></div>
+        <div class="rbar" aria-hidden="true"><i id="rBar"></i></div>
+        <p class="note" id="rBarTxt"></p>
+      </div>
+      <ul class="rlist" id="rList"></ul>
+    </div>
+  </div>
+</section>
+
+<div class="chk" aria-hidden="true"></div>
+
+<section class="band game">
+  <div class="wrap">
+    <h2>Die 40 im <em>Rückspiegel</em></h2>
+    <p class="next">Startnummer 247, Monza. Hinter dir klebt die 40 am Heck. Weich dem Verkehr aus, schnapp dir frische Reifen und halte sie auf Abstand.</p>
+    <div class="gbox"><button id="gstart">Rennen starten</button><canvas id="game" role="img" aria-label="Mini-Spiel: Gent fährt mit der Startnummer 247 vor einer riesigen 40 davon. Über oder unter das Auto tippen oder Pfeiltasten hoch und runter zum Spurwechsel."></canvas></div>
+  </div>
+</section>
+
+<div class="curb" aria-hidden="true"></div>
+
+<section class="band year carbon">
+  <div class="wrap">
+    <h2>1989 – was für ein <em>Jahrgang</em></h2>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<section class="band card">
+  <div class="wrap">
+    <h2>Funkspruch an die <em>247</em></h2>
+    <div class="gc">
+      <p class="radio">● TEAM RADIO</p>
+      <blockquote id="quote"></blockquote>
+      <div class="btns">
+        <button id="newq">Noch einer</button>
+        <button class="ghost" id="copy">Kopieren</button>
+        <span class="copied" id="copied" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chk" aria-hidden="true"></div>
+<footer>Mit Vollgas gebacken · 03.12.1989 bis heute – und noch viele Runden mehr</footer>
+
+<script>
+{
+const birth = new Date(1989, 11, 3, 0, 0, 0);
+const $ = id => document.getElementById(id);
+const fmt = n => Math.floor(n).toLocaleString('de-DE');
+
+/* Alter */
+const now0 = new Date();
+let age = now0.getFullYear() - 1989;
+const isToday = now0.getMonth() === 11 && now0.getDate() === 3;
+if (now0 < new Date(now0.getFullYear(), 11, 3)) age--;
+$('ageLine').textContent = isToday ? `wird heute ${age}!` : `ist ${age} Jahre schnell`;
+
+function nextBirthday(){
+  const n = new Date();
+  let d = new Date(n.getFullYear(), 11, 3);
+  if (n >= new Date(n.getFullYear(), 11, 4)) d = new Date(n.getFullYear() + 1, 11, 3);
+  return d;
+}
+function updNext(){
+  const n = new Date();
+  if (n.getMonth() === 11 && n.getDate() === 3) { $('next').textContent = 'Heute ist Renntag – Torte, Kerzen, Konfetti!'; return; }
+  const days = Math.ceil((nextBirthday() - n) / 864e5);
+  $('next').textContent = `Noch ${days} Tage bis zum ${nextBirthday().getFullYear() - 1989}. Geburtstag.`;
+}
+
+/* Telemetrie */
+const LAP = 108e3, MONZA = 5.793;
+const stats = [
+  ['days', 'Tage auf der Welt', ms => ms / 864e5],
+  ['hours', 'Stunden Vollgas', ms => ms / 36e5],
+  ['laps', 'Runden in Monza', ms => ms / LAP],
+  ['km', 'Kilometer in Monza', ms => ms / LAP * MONZA]
+];
+$('grid').innerHTML = stats.map(s => `<div class="stat"><b id="s-${s[0]}">–</b><span>${s[1]}</span></div>`).join('');
+function tick(){
+  const ms = Date.now() - birth.getTime();
+  for (const s of stats) $('s-' + s[0]).textContent = fmt(s[2](ms));
+}
+tick(); updNext();
+setInterval(tick, 1000); setInterval(updNext, 60000);
+
+/* Restrunden bis zur 40 */
+const forty = new Date(2029, 11, 3);
+function updRest(){
+  const n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  const days = Math.max(0, Math.round((forty - today) / 864e5));
+  let weekends = 0;
+  for (let d = new Date(today); d < forty; d.setDate(d.getDate() + 1)) if (d.getDay() === 6) weekends++;
+  let bdays = 0; for (let yy = today.getFullYear(); yy <= 2029; yy++) { const b = new Date(yy, 11, 3); if (b > today && b < forty) bdays++; }
+  let y = forty.getFullYear() - today.getFullYear(), m = forty.getMonth() - today.getMonth();
+  if (forty.getDate() < today.getDate()) m--;
+  if (m < 0) { y--; m += 12; }
+  const mid = new Date(today.getFullYear() + y, today.getMonth() + m, today.getDate());
+  const dd = Math.round((forty - mid) / 864e5);
+  const parts = [[y, 'Jahr', 'Jahre'], [m, 'Monat', 'Monate'], [dd, 'Tag', 'Tage']].filter(q => q[0] > 0).map(q => `${q[0]} ${q[0] === 1 ? q[1] : q[2]}`);
+  const rest = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' und ' + parts[parts.length - 1] : (parts[0] || '0 Tage');
+  $('rDays').firstChild.textContent = days ? fmt(days) : 'Ziel!';
+  $('rList').innerHTML = [
+    ['Zieldurchfahrt', '3. Dezember 2029'],
+    ['Noch', rest],
+    ['Rennwochenenden bis dahin', fmt(weekends)],
+    ['Geburtstage bis dahin', fmt(bdays)]
+  ].map(r => `<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('');
+  const p = Math.min(1, Math.max(0, (n - birth) / (forty - birth)));
+  $('rBar').style.width = (p * 100).toFixed(1) + '%';
+  $('rBarTxt').textContent = `${(p * 100).toFixed(1).replace('.', ',')} % der Distanz bis zur 40 sind gefahren – Runde ${age} von 40 ist im Ziel.`;
+}
+updRest(); setInterval(updRest, 60000);
+
+/* 1989 */
+const ev = [
+  ['12. März', 'Das Web wird erfunden', 'Tim Berners-Lee legt am CERN den Vorschlag vor, aus dem das World Wide Web wird.'],
+  ['21. April', 'Game Boy', 'In Japan kommt die tragbare Spielkonsole auf den Markt – Rennspiele für die Hosentasche.'],
+  ['10. Sept.', 'Monza 1989', 'Alain Prost gewinnt den Großen Preis von Italien auf Gents Lieblingsstrecke.'],
+  ['22. Okt.', 'Suzuka', 'Senna und Prost kollidieren in der Schikane – Prost wird Weltmeister.'],
+  ['9. Nov.', 'Die Mauer fällt', 'In Berlin öffnet sich die Grenze, die Stadt feiert die ganze Nacht.'],
+  ['3. Dez.', 'Gent ist da!', 'An einem Sonntag – am Renntag – startet die Karriere der 247.', 1]
+];
+$('tl').innerHTML = ev.map(e => `<li${e[3] ? ' class="me"' : ''}><time>${e[0]}</time><div><strong>${e[1]}</strong><p>${e[2]}</p></div></li>`).join('');
+
+/* Funksprüche */
+const quotes = [
+  'Lieber Gent, 37 Runden im Ziel und die Reifen noch immer frisch – alles Gute zum Geburtstag!',
+  'Box, box, Gent: Heute wird gefeiert. Herzlichen Glückwunsch!',
+  'Volle Attacke ins neue Lebensjahr – möge jede Kurve sitzen wie die Parabolica in Monza.',
+  'Happy Birthday, Gent! Auf viele saubere Runden, schnelle Sektoren und keine Strafen.',
+  '37 ist keine Zahl, 37 ist eine persönliche Bestzeit. Alles Gute, Gent!',
+  'Startnummer 247, Platz 1 in unseren Herzen. Herzlichen Glückwunsch!',
+  'Lieber Gent, möge dein neues Lebensjahr so rund laufen wie ein perfekter Stint im M4 GT3.'
+];
+let qi = Math.floor(Math.random() * quotes.length);
+const showQ = () => { $('quote').textContent = quotes[qi]; $('copied').textContent = ''; };
+showQ();
+$('newq').addEventListener('click', () => { qi = (qi + 1 + Math.floor(Math.random() * (quotes.length - 1))) % quotes.length; showQ(); });
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(quotes[qi]); $('copied').textContent = 'Kopiert!'; }
+  catch (e) { $('copied').textContent = 'Kopieren ging nicht – einfach markieren.'; }
+});
+
+/* Strahlen hinter der Torte */
+const rays = $('rays'); let r = '';
+for (let i = 0; i < 18; i++) {
+  const a1 = i * 20 * Math.PI / 180, a2 = (i * 20 + 9) * Math.PI / 180, R = 260, cx = 200, cy = 200;
+  r += `<path d="M${cx} ${cy} L${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)} L${cx + R * Math.cos(a2)} ${cy + R * Math.sin(a2)}Z" fill="${i % 2 ? '#ffffff' : '#ffd400'}" opacity="${i % 2 ? .045 : .1}"/>`;
+}
+rays.innerHTML = r;
+
+/* Mini-Game: Die 40 im Rückspiegel (Draufsicht, Fahrt nach rechts, 3 Spuren) */
+const gc = $('game'), gx = gc.getContext('2d');
+const GH = 300, ROAD_T = 84, ROAD_B = 276, LH = (ROAD_B - ROAD_T) / 3;
+const laneY = i => ROAD_T + LH * (i + .5);
+let GW = 800, GS = 1, gVisible = false;
+function gfit(){
+  const r = gc.getBoundingClientRect();
+  gc.width = Math.max(1, r.width * devicePixelRatio); gc.height = Math.max(1, r.height * devicePixelRatio);
+  GS = gc.height / GH; GW = gc.width / GS;
+}
+new ResizeObserver(gfit).observe(gc); gfit();
+let st = 'ready', P, gap, cars, items, pops, speed, dist, tSpawn, tItem, gt = 0, flash = 0, lightT = 0, goT = 0, fortyY = laneY(1), goFlash = 0;
+new IntersectionObserver(es => {
+  gVisible = es[0].isIntersecting;
+  if (!gVisible && (st === 'run' || st === 'lights')) { st = 'pause'; setGbtn(); }
+}).observe(gc);
+let best = 0;
+try { best = +localStorage.getItem('gent40best') || 0; } catch (_) {}
+const bx = () => Math.min(GW * .6, Math.max(200, GW * .52));
+const gk = () => Math.min(1, (bx() - 80) / 300);
+const meters = () => Math.floor(dist * .1);
+const kmTxt = m => (m / 1000).toFixed(2).replace('.', ',') + ' km';
+function greset(){
+  P = { lane: 1, y: laneY(1), hurt: 0 };
+  gap = 230; cars = []; items = []; pops = []; speed = 340; dist = 0; tSpawn = .8; tItem = 5; fortyY = laneY(1);
+}
+greset();
+const gbtn = $('gstart');
+function setGbtn(){
+  gbtn.hidden = st === 'run' || st === 'lights';
+  gbtn.textContent = st === 'over' ? 'Noch ein Stint' : st === 'pause' ? 'Weiter' : 'Rennen starten';
+}
+gbtn.addEventListener('click', () => {
+  if (st === 'pause') { st = 'run'; }
+  else { greset(); st = 'lights'; lightT = 0; goT = 2.5 + .3 + Math.random() * .8; }
+  gbtn.blur(); setGbtn();
+});
+function steer(d){ if (st === 'run') P.lane = Math.max(0, Math.min(2, P.lane + d)); }
+gc.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  const r = gc.getBoundingClientRect(), y = (e.clientY - r.top) / r.height * GH;
+  if (y < P.y - 8) steer(-1); else if (y > P.y + 8) steer(1);
+});
+addEventListener('keydown', e => {
+  if (!gVisible) return;
+  const k = e.code;
+  if (!['ArrowUp', 'ArrowDown', 'KeyW', 'KeyS'].includes(k)) return;
+  if (e.target.closest && e.target.closest('button,input,textarea,a')) return;
+  e.preventDefault(); if (!e.repeat) steer(k === 'ArrowUp' || k === 'KeyW' ? -1 : 1);
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && (st === 'run' || st === 'lights')) { st = 'pause'; setGbtn(); } });
+function pop(x, y, text, col){ pops.push({ x, y, text, col, life: 0 }); }
+const traffic = ['#e10600', '#c9ced6', '#3d8bfd', '#ff7a00', '#f3f4f6', '#7b2cbf'];
+function laneFree(l, xmin){ return !cars.some(c => c.lane === l && c.x > xmin) && !items.some(i => i.lane === l && i.x > xmin); }
+function gupdate(dt){
+  gt += dt;
+  flash = Math.max(0, flash - dt); goFlash = Math.max(0, goFlash - dt);
+  for (const p of pops) { p.life += dt; p.y -= 30 * dt; }
+  pops = pops.filter(p => p.life < 1.1);
+  if (st === 'lights') {
+    lightT += dt;
+    if (lightT >= goT) { st = 'run'; goFlash = .9; setGbtn(); }
+    return;
+  }
+  if (st !== 'run') return;
+  speed = Math.min(780, speed + 8 * dt); dist += speed * dt;
+  P.y += (laneY(P.lane) - P.y) * Math.min(1, dt * 12);
+  P.hurt = Math.max(0, P.hurt - dt);
+  fortyY += (P.y - fortyY) * Math.min(1, dt * 2.5);
+  gap -= (5 + speed / 140) * dt;
+  tSpawn -= dt;
+  if (tSpawn <= 0) {
+    const lanes = [0, 1, 2].filter(l => laneFree(l, GW - 60)).sort(() => Math.random() - .5);
+    const n = Math.random() < .28 ? 2 : 1;
+    for (const l of lanes.slice(0, Math.min(n, 2))) cars.push({ x: GW + 70 + Math.random() * 30, lane: l, v: speed * (.42 + Math.random() * .25), col: traffic[Math.floor(Math.random() * traffic.length)], num: 2 + Math.floor(Math.random() * 98), rot: 0, vr: 0 });
+    tSpawn = (380 + Math.random() * 360) / speed + .35;
+  }
+  tItem -= dt;
+  if (tItem <= 0) {
+    const l = [0, 1, 2].filter(l => laneFree(l, GW - 120))[0];
+    if (l != null) items.push({ x: GW + 50, lane: l });
+    tItem = 4.5 + Math.random() * 4;
+  }
+  const X = bx();
+  for (const c of cars) {
+    c.x -= (speed - c.v) * dt;
+    c.rot += c.vr * dt; c.vr *= Math.max(0, 1 - dt * 2);
+    if (!c.hit && Math.abs(c.x - X) < 58 && Math.abs(laneY(c.lane) - P.y) < 26) {
+      c.hit = true; c.vr = (Math.random() < .5 ? -1 : 1) * 5;
+      gap -= 60; P.hurt = .7; flash = .25; speed *= .85; pop(X, P.y - 34, 'Kontakt!', '#ff2a1a');
+    }
+  }
+  for (const it of items) {
+    it.x -= speed * dt;
+    if (!it.got && Math.abs(it.x - X) < 42 && Math.abs(laneY(it.lane) - P.y) < 30) {
+      it.got = true; gap = Math.min(300, gap + 70); pop(X, P.y - 34, 'Frische Reifen! +Vorsprung', '#ffd400');
+    }
+  }
+  cars = cars.filter(c => c.x > -120); items = items.filter(i => i.x > -40 && !i.got);
+  if (gap <= 34) {
+    st = 'over'; setGbtn();
+    const m = meters();
+    if (m > best) { best = m; try { localStorage.setItem('gent40best', best); } catch (_) {} }
+  }
+}
+function rr(x, y, w, h, r){ gx.beginPath(); gx.roundRect ? gx.roundRect(x, y, w, h, r) : gx.rect(x, y, w, h); }
+function drawCar(x, y, body, num, rot, alpha){
+  gx.save(); gx.translate(x, y); gx.rotate(rot || 0); gx.globalAlpha = alpha ?? 1;
+  gx.fillStyle = '#0b0c0e';
+  for (const [wx, wy] of [[-22, -18], [12, -18], [-22, 12], [12, 12]]) { rr(wx, wy, 14, 6, 2); gx.fill(); }
+  gx.fillStyle = body; gx.strokeStyle = '#0b0c0e'; gx.lineWidth = 2;
+  rr(-31, -14, 64, 28, 9); gx.fill(); gx.stroke();
+  gx.fillStyle = 'rgba(0,0,0,.28)'; rr(20, -12, 12, 24, 6); gx.fill();
+  gx.fillStyle = '#11161c'; rr(-2, -10, 15, 20, 4); gx.fill();
+  gx.fillStyle = 'rgba(255,255,255,.35)'; gx.fillRect(9, -8, 3, 16);
+  gx.fillStyle = '#0b0c0e'; rr(-37, -16, 7, 32, 2); gx.fill();
+  gx.fillStyle = '#fff'; gx.beginPath(); gx.arc(-15, 0, 8.5, 0, 6.29); gx.fill(); gx.lineWidth = 1.5; gx.stroke();
+  gx.fillStyle = '#0b0c0e'; gx.font = `${String(num).length > 2 ? 8 : 9.5}px "Russo One", sans-serif`; gx.textAlign = 'center'; gx.textBaseline = 'middle';
+  gx.fillText(num, -15, .5);
+  gx.restore();
+}
+function drawLights(cx, y, on, size){
+  const r = size, w = r * 2 * 5 + r * 1.2 * 6;
+  gx.fillStyle = '#0b0c0e'; gx.strokeStyle = '#3a3f47'; gx.lineWidth = 2; rr(cx - w / 2, y - r * 1.6, w, r * 3.2, 8); gx.fill(); gx.stroke();
+  for (let i = 0; i < 5; i++) {
+    const lx = cx - w / 2 + r * 1.2 + r + i * (r * 3.2);
+    gx.fillStyle = i < on ? '#ff2a1a' : '#3b0c0a';
+    if (i < on) { gx.shadowColor = '#ff2a1a'; gx.shadowBlur = 14; }
+    gx.beginPath(); gx.arc(lx, y, r, 0, 6.29); gx.fill(); gx.shadowBlur = 0;
+  }
+}
+function gdraw(){
+  gx.setTransform(GS, 0, 0, GS, 0, 0);
+  // Tribüne mit Publikum
+  gx.fillStyle = '#15181d'; gx.fillRect(0, 0, GW, ROAD_T);
+  const off = dist * .15, pcols = ['#ffd400', '#e10600', '#f3f4f6', '#3d8bfd', '#ff7a00'];
+  for (let row = 0; row < 3; row++) for (let x = -((off + row * 7) % 14); x < GW; x += 14) {
+    const k = Math.floor((x + off) / 14) + row * 3;
+    gx.fillStyle = pcols[((k % 5) + 5) % 5]; gx.globalAlpha = .55;
+    gx.beginPath(); gx.arc(x + 7, 46 + row * 10 + Math.sin(gt * 6 + k) * (st === 'run' ? 1.2 : .3), 3.2, 0, 6.29); gx.fill();
+  }
+  gx.globalAlpha = 1;
+  gx.fillStyle = '#0b0c0e'; gx.fillRect(0, 0, GW, 40);
+  // Curbs
+  const cOff = dist % 48;
+  for (const y of [ROAD_T - 8, ROAD_B]) for (let x = -cOff; x < GW + 48; x += 48) {
+    gx.fillStyle = '#e10600'; gx.fillRect(x, y, 24, 8); gx.fillStyle = '#fff'; gx.fillRect(x + 24, y, 24, 8);
+  }
+  gx.fillStyle = '#1d2a1f'; gx.fillRect(0, ROAD_B + 8, GW, GH - ROAD_B - 8);
+  // Asphalt
+  gx.fillStyle = '#2a2e35'; gx.fillRect(0, ROAD_T, GW, ROAD_B - ROAD_T);
+  gx.fillStyle = 'rgba(255,255,255,.55)';
+  const dOff = dist % 70;
+  for (let l = 1; l < 3; l++) for (let x = -dOff; x < GW; x += 70) gx.fillRect(x, ROAD_T + LH * l - 1.5, 36, 3);
+  // Reifen
+  for (const it of items) {
+    const y = laneY(it.lane);
+    gx.fillStyle = '#0b0c0e'; gx.beginPath(); gx.arc(it.x, y, 14, 0, 6.29); gx.fill();
+    gx.strokeStyle = '#ffd400'; gx.lineWidth = 2.5; gx.beginPath(); gx.arc(it.x, y, 9.5, 0, 6.29); gx.stroke();
+    gx.fillStyle = '#5b636e'; gx.beginPath(); gx.arc(it.x, y, 5, 0, 6.29); gx.fill();
+  }
+  // Verkehr
+  for (const c of cars) drawCar(c.x, laneY(c.lane), c.col, c.num, c.rot);
+  // Die 40
+  const fx = bx() - gap * gk() - 46, fy = fortyY, bob = Math.sin(gt * 14) * 2;
+  gx.fillStyle = '#0b0c0e'; for (const [wx, wy] of [[-34, 30], [22, 30]]) { rr(fx + wx, fy + wy - 2, 16, 9, 3); gx.fill(); }
+  gx.font = '84px "Russo One", sans-serif'; gx.textAlign = 'center'; gx.textBaseline = 'middle';
+  gx.lineWidth = 8; gx.lineJoin = 'round'; gx.strokeStyle = '#0b0c0e'; gx.strokeText('40', fx, fy + bob);
+  gx.fillStyle = '#e10600'; gx.fillText('40', fx, fy + bob);
+  for (const ex of [-18, 18]) {
+    gx.fillStyle = '#fff'; gx.beginPath(); gx.arc(fx + ex, fy - 14 + bob, 7, 0, 6.29); gx.fill(); gx.lineWidth = 2; gx.strokeStyle = '#0b0c0e'; gx.stroke();
+    gx.fillStyle = '#0b0c0e'; gx.beginPath(); gx.arc(fx + ex + 3, fy - 14 + bob, 3, 0, 6.29); gx.fill();
+    gx.lineWidth = 3; gx.beginPath(); gx.moveTo(fx + ex - 8, fy - 25 + bob + (ex < 0 ? -2 : 2)); gx.lineTo(fx + ex + 8, fy - 25 + bob + (ex < 0 ? 2 : -2)); gx.stroke();
+  }
+  // Gent, Startnummer 247
+  drawCar(bx(), P.y, '#ffd400', 247, 0, P.hurt > 0 && Math.floor(P.hurt * 20) % 2 ? .4 : 1);
+  for (const p of pops) {
+    gx.globalAlpha = 1 - p.life / 1.1; gx.fillStyle = p.col; gx.font = '17px "Russo One", sans-serif'; gx.textAlign = 'center';
+    gx.strokeStyle = '#0b0c0e'; gx.lineWidth = 4; gx.strokeText(p.text, p.x, p.y); gx.fillText(p.text, p.x, p.y);
+  }
+  gx.globalAlpha = 1;
+  if (flash > 0) { gx.fillStyle = `rgba(225,6,0,${flash})`; gx.fillRect(0, 0, GW, GH); }
+  // Anzeige
+  gx.textBaseline = 'alphabetic'; gx.textAlign = 'left'; gx.fillStyle = '#ffd400'; gx.font = '16px "Russo One", sans-serif';
+  gx.fillText(kmTxt(meters()), 12, 18);
+  gx.fillStyle = '#a3abb6'; gx.font = '600 13px "Titillium Web", sans-serif';
+  gx.fillText(`Rekord ${kmTxt(best)} · ${Math.round(speed * .36)} km/h`, 12, 34);
+  const mw = Math.min(150, GW * .28), mx = GW - mw - 12;
+  gx.textAlign = 'right'; gx.fillStyle = '#a3abb6'; gx.font = '600 13px "Titillium Web", sans-serif'; gx.fillText('Abstand zur 40', GW - 12, 14);
+  gx.fillStyle = '#2a2e35'; gx.strokeStyle = '#5b636e'; gx.lineWidth = 1.5; rr(mx, 19, mw, 10, 5); gx.fill(); gx.stroke();
+  const gp = Math.max(0, Math.min(1, (gap - 34) / (300 - 34)));
+  gx.fillStyle = gp < .25 ? '#e10600' : '#ffd400'; rr(mx + 2, 21, (mw - 4) * gp, 6, 3); gx.fill();
+  // Startampel
+  if (st === 'lights') drawLights(GW / 2, ROAD_T + 50, Math.min(5, Math.floor(lightT / .5) + 1), 13);
+  if (goFlash > 0) {
+    gx.globalAlpha = Math.min(1, goFlash * 2); gx.textAlign = 'center'; gx.textBaseline = 'middle';
+    gx.font = '40px "Russo One", sans-serif'; gx.lineWidth = 7; gx.strokeStyle = '#0b0c0e';
+    gx.strokeText('Lights out!', GW / 2, ROAD_T + 50); gx.fillStyle = '#ffd400'; gx.fillText('Lights out!', GW / 2, ROAD_T + 50);
+    gx.globalAlpha = 1; gx.textBaseline = 'alphabetic';
+  }
+  // Start-/Endbild
+  if (st === 'ready' || st === 'pause' || st === 'over') {
+    gx.fillStyle = 'rgba(11,12,14,.9)'; const pw = Math.min(GW - 32, 440), px = (GW - pw) / 2;
+    gx.strokeStyle = '#ffd400'; gx.lineWidth = 2; rr(px, 48, pw, 112, 12); gx.fill(); gx.stroke();
+    gx.textAlign = 'center'; gx.fillStyle = '#ffd400'; gx.font = '24px "Russo One", sans-serif';
+    const head = st === 'over' ? 'Die 40 hat dich eingeholt!' : st === 'pause' ? 'Boxenstopp' : 'Die 40 im Rückspiegel';
+    gx.fillText(head, GW / 2, 82, pw - 24);
+    gx.fillStyle = '#f3f4f6'; gx.font = '600 15px "Titillium Web", sans-serif';
+    const l1 = st === 'over' ? `${kmTxt(meters())} gefahren · Rekord ${kmTxt(best)}` : 'Über oder unter dein Auto tippen = Spur wechseln (↑/↓)';
+    const l2 = st === 'over' ? 'Noch ein Stint?' : st === 'pause' ? 'Pausiert – weiter mit dem Knopf' : 'Frische Reifen bringen Vorsprung, Kontakt kostet Zeit';
+    gx.fillText(l1, GW / 2, 110, pw - 24); gx.fillText(l2, GW / 2, 134, pw - 24);
+  }
+}
+setGbtn();
+let glast = performance.now();
+function gloop(now){
+  const dt = Math.min(.05, (now - glast) / 1000); glast = now;
+  if (gVisible) { gupdate(dt); gdraw(); }
+  requestAnimationFrame(gloop);
+}
+requestAnimationFrame(gloop);
+
+/* Konfetti in Rennfarben */
+const cv = $('fx'), ctx = cv.getContext('2d');
+let parts = [], running = false;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cols = ['#ffd400', '#e10600', '#ffffff', '#c9ced6', '#0b0c0e', '#ff7a00'];
+function size(){ cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+size(); addEventListener('resize', size);
+function burst(x, y, n){
+  for (let i = 0; i < n; i++) parts.push({
+    x: x * devicePixelRatio, y: y * devicePixelRatio,
+    vx: (Math.random() - .5) * 16 * devicePixelRatio, vy: (-Math.random() * 14 - 4) * devicePixelRatio,
+    w: (6 + Math.random() * 6) * devicePixelRatio, h: (10 + Math.random() * 8) * devicePixelRatio,
+    a: Math.random() * 6, va: (Math.random() - .5) * .3, c: cols[i % cols.length], life: 0
+  });
+  if (!running) { running = true; requestAnimationFrame(step); }
+}
+function step(){
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.y < cv.height + 40 && p.life < 400);
+  for (const p of parts) {
+    p.vy += .35 * devicePixelRatio; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; p.life++;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c;
+    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.a * 2))); ctx.restore();
+  }
+  if (parts.length) requestAnimationFrame(step); else { running = false; ctx.clearRect(0, 0, cv.width, cv.height); }
+}
+
+/* 37 Kerzen mit Flammen-Physik */
+const cake = $('cake'), cc = $('candles'), g = cc.getContext('2d');
+const pal = ['#e10600', '#f3f4f6', '#ffd400', '#c9ced6'];
+const C = [];
+function addRow(cx, cy, rx, ry, y, n, h, x0, x1){
+  const dy = y - cy, half = rx * Math.sqrt(Math.max(0, 1 - (dy / ry) ** 2)) - 9;
+  const a = x0 ?? cx - half, b = x1 ?? cx + half;
+  for (let i = 0; i < n; i++) C.push({ x: n === 1 ? (a + b) / 2 : a + (b - a) * i / (n - 1), y, h });
+}
+// obere Etage: 3 Reihen = 29 Kerzen
+addRow(200, 160, 100, 15, 152, 9, 30); addRow(200, 160, 100, 15, 160, 10, 30); addRow(200, 160, 100, 15, 168, 10, 30);
+// untere Etage, links und rechts: 8 Kerzen
+addRow(200, 226, 145, 22, 222, 2, 26, 70, 90); addRow(200, 226, 145, 22, 231, 2, 26, 66, 92);
+addRow(200, 226, 145, 22, 222, 2, 26, 310, 330); addRow(200, 226, 145, 22, 231, 2, 26, 308, 334);
+C.sort((p, q) => p.y - q.y);
+C.forEach((c, i) => Object.assign(c, {
+  col: pal[i % pal.length], th: 0, om: 0, hp: 1, lit: true, relight: 0,
+  r: .3 + Math.random() * .75, ph: Math.random() * 6.28
+}));
+
+let smoke = [], W = 0, holding = false, held = 0, done = false, t = 0, S = 1;
+// Knopf: 3 Sekunden halten, echtes Pusten ins Mikrofon: 1 Sekunde
+const HOLD_BTN = 3000, HOLD_MIC = 1000;
+let HOLD = HOLD_BTN;
+/* Lage des Handys: Flammen zeigen immer nach oben, Schütteln bringt sie zum Wackeln */
+let up = 0, upTarget = 0, shake = 0;
+const deg = Math.PI / 180;
+function screenAngle(){
+  const a = (screen.orientation && screen.orientation.angle) ?? window.orientation ?? 0;
+  return (+a || 0) * deg;
+}
+function onOrient(e){
+  if (e.beta == null || e.gamma == null) return;
+  const b = e.beta * deg, g = e.gamma * deg;
+  const ux = -Math.sin(g) * Math.cos(b), uy = Math.sin(b);
+  const m = Math.hypot(ux, uy);
+  upTarget = m < .2 ? 0 : (Math.atan2(ux, uy) - screenAngle()) * Math.min(1, (m - .2) / .3);
+  upTarget = Math.atan2(Math.sin(upTarget), Math.cos(upTarget));
+}
+function onMotion(e){
+  const a = e.acceleration;
+  if (!a || a.x == null) return;
+  shake = Math.min(3, Math.max(shake, Math.hypot(a.x, a.y, a.z || 0) / 6));
+}
+addEventListener('deviceorientation', onOrient);
+addEventListener('devicemotion', onMotion);
+function askMotion(){
+  try {
+    const P = window.DeviceOrientationEvent;
+    if (P && typeof P.requestPermission === 'function') P.requestPermission().catch(() => {});
+    const M = window.DeviceMotionEvent;
+    if (M && typeof M.requestPermission === 'function') M.requestPermission().catch(() => {});
+  } catch (_) {}
+}
+function fit(){
+  const r = cc.getBoundingClientRect();
+  cc.width = r.width * devicePixelRatio; cc.height = r.height * devicePixelRatio;
+  S = cc.width / 400;
+}
+new ResizeObserver(fit).observe(cake); fit();
+
+function extinguish(c){
+  c.lit = false; c.hp = 0;
+  const top = c.y - c.h;
+  for (let k = 0; k < 3; k++) smoke.push({ x: c.x, y: top - 2, vx: (Math.random() - .5) * 6, vy: -10 - Math.random() * 14, life: 0, max: 1.4 + Math.random() });
+}
+
+function physics(dt){
+  t += dt;
+  up += (upTarget - up) * Math.min(1, dt * 8);
+  shake *= Math.max(0, 1 - dt * 3);
+  const p = Math.min(1, held / HOLD);
+  const gust = holding ? .12 * Math.sin(t * 7.3) + .08 * Math.sin(t * 13.1) : 0;
+  const target = holding ? .2 + 1.05 * p + gust : 0;
+  W += (target - W) * Math.min(1, dt * (holding ? 6 : 2.5));
+  for (const c of C) {
+    const local = W * (.75 + .35 * Math.sin(t * 3 + c.x * .045 + c.ph));
+    const noise = Math.sin(t * 9 + c.ph * 3) * .6 + Math.sin(t * 15.7 + c.ph) * .3;
+    const acc = -26 * (c.th - up) - 5 * c.om + 40 * local + noise * (c.lit ? 1.2 + shake * 6 : 0);
+    c.om += acc * dt; c.th += c.om * dt;
+    c.th = Math.max(up - 1.4, Math.min(up + 1.4, c.th));
+    if (c.lit) {
+      if (holding) c.hp -= dt * Math.max(0, local - c.r) * 2.6;
+      else c.hp = Math.min(1, c.hp + dt * .8);
+      if (c.hp <= 0) extinguish(c);
+    } else if (!done && !holding && c.relight > 0) {
+      c.relight -= dt;
+      if (c.relight <= 0) { c.lit = true; c.hp = .15; }
+    }
+  }
+  for (const s of smoke) {
+    s.life += dt; s.vx += (W * 40 - s.vx * .5) * dt + (Math.random() - .5) * 8 * dt;
+    s.vx += Math.sin(up) * 14 * dt; s.vy -= Math.cos(up) * 14 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+  }
+  smoke = smoke.filter(s => s.life < s.max);
+}
+
+function draw(){
+  g.setTransform(S, 0, 0, S, 0, 0);
+  g.clearRect(0, 0, 400, 370);
+  for (const c of C) {
+    const top = c.y - c.h;
+    g.fillStyle = c.col; g.strokeStyle = '#0b0c0e'; g.lineWidth = 1.2;
+    g.beginPath(); g.roundRect ? g.roundRect(c.x - 3, top, 6, c.h, 2) : g.rect(c.x - 3, top, 6, c.h); g.fill(); g.stroke();
+    g.strokeStyle = c.col === '#e10600' ? 'rgba(255,255,255,.9)' : 'rgba(225,6,0,.85)'; g.lineWidth = 1.4;
+    for (let k = 6; k < c.h - 2; k += 7) { g.beginPath(); g.moveTo(c.x - 2.4, top + k + 2); g.lineTo(c.x + 2.4, top + k - 1); g.stroke(); }
+    g.strokeStyle = '#0b0c0e'; g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(c.x, top); g.lineTo(c.x + Math.sin(c.th) * 1.5, top - 4); g.stroke();
+    if (!c.lit) continue;
+    const fx = c.x + Math.sin(c.th) * 1.5, fy = top - 3;
+    const fl = .92 + .08 * Math.sin(t * 22 + c.ph * 5);
+    const L = 19 * fl * (.35 + .65 * c.hp) * (1 - .25 * Math.min(1, Math.abs(c.th - up)));
+    const w = 4.6 * (.5 + .5 * c.hp);
+    const tx = fx + Math.sin(c.th) * L, ty = fy - Math.cos(c.th) * L;
+    const gl = g.createRadialGradient(fx, fy - L * .4, 0, fx, fy - L * .4, 22 * c.hp + 5);
+    gl.addColorStop(0, 'rgba(255,190,80,.5)'); gl.addColorStop(1, 'rgba(255,190,80,0)');
+    g.fillStyle = gl; g.beginPath(); g.arc(fx, fy - L * .4, 22 * c.hp + 5, 0, 6.29); g.fill();
+    const nx = Math.cos(c.th), ny = Math.sin(c.th);
+    const fg = g.createLinearGradient(fx, fy, tx, ty);
+    fg.addColorStop(0, '#ff5a1f'); fg.addColorStop(.55, '#ffc93b'); fg.addColorStop(1, '#fff5c4');
+    g.fillStyle = fg; g.beginPath();
+    g.moveTo(fx - nx * w, fy - ny * w + 1);
+    g.quadraticCurveTo(fx - nx * w * 1.2 + (tx - fx) * .5, fy - ny * w * 1.2 + (ty - fy) * .5, tx, ty);
+    g.quadraticCurveTo(fx + nx * w * 1.2 + (tx - fx) * .5, fy + ny * w * 1.2 + (ty - fy) * .5, fx + nx * w, fy + ny * w + 1);
+    g.quadraticCurveTo(fx, fy + w * 1.4, fx - nx * w, fy - ny * w + 1);
+    g.fill();
+  }
+  for (const s of smoke) {
+    const a = (1 - s.life / s.max) * .28, r = 2 + s.life * 6;
+    g.fillStyle = `rgba(200,205,212,${a})`; g.beginPath(); g.arc(s.x, s.y, r, 0, 6.29); g.fill();
+  }
+}
+
+/* Ständchen: Melodie von "Happy Birthday" (gemeinfrei), deutscher Text */
+let ac = null, songOn = false, songTimers = [], songNodes = [];
+function audio(){
+  try {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+  } catch (_) { ac = null; }
+  return ac;
+}
+const G4 = 67, A4 = 69, B4 = 71, C5 = 72, D5 = 74, E5 = 76, F5 = 77, G5 = 79;
+const tune = [
+  [[G4, .75], [G4, .25], [A4, 1], [G4, 1], [C5, 1], [B4, 2]],
+  [[G4, .75], [G4, .25], [A4, 1], [G4, 1], [D5, 1], [C5, 2]],
+  [[G4, .75], [G4, .25], [G5, 1], [E5, 1], [C5, 1], [B4, 1], [A4, 2]],
+  [[F5, .75], [F5, .25], [E5, 1], [C5, 1], [D5, 1], [C5, 3]]
+];
+const words = [
+  ['Zum ', 'Ge', 'burts', 'tag ', 'viel ', 'Glück'],
+  ['Zum ', 'Ge', 'burts', 'tag ', 'viel ', 'Glück'],
+  ['Zum ', 'Ge', 'burts', 'tag, ', 'lie', 'ber ', 'Gent'],
+  ['Zum ', 'Ge', 'burts', 'tag ', 'viel ', 'Glück!']
+];
+const bass = [[48, 1], [48, 3], [43, 3], [43, 3], [48, 3], [48, 3], [41, 4], [43, 3], [48, 3]];
+const hz = m => 440 * 2 ** ((m - 69) / 12);
+function tone(m, at, dur, vol, type){
+  const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = hz(m); o2.type = 'sine'; o2.frequency.value = hz(m) * 2;
+  const g2 = ac.createGain(); g2.gain.value = .25;
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(ac.destination);
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(vol, at + .015);
+  g.gain.exponentialRampToValueAtTime(vol * .35, at + Math.min(dur, .5));
+  g.gain.exponentialRampToValueAtTime(.0001, at + dur + .25);
+  o.start(at); o2.start(at); o.stop(at + dur + .3); o2.stop(at + dur + .3);
+  songNodes.push(o, o2);
+}
+function showLyric(li, si){
+  const el = $('lyric');
+  if (li < 0) { el.textContent = ''; return; }
+  el.innerHTML = words[li].map((w, k) => k <= si ? `<b>${w}</b>` : w).join('');
+}
+function stopSong(){
+  songOn = false;
+  songTimers.forEach(clearTimeout); songTimers = [];
+  songNodes.forEach(n => { try { n.stop(); } catch (_) {} }); songNodes = [];
+  showLyric(-1); $('song').textContent = 'Ständchen spielen'; $('song').setAttribute('aria-pressed', 'false');
+}
+let songStarted = false;
+function playSong(){
+  if (!audio()) return;
+  if (ac.state === 'running') songStarted = true;
+  stopSong(); songOn = true;
+  $('song').textContent = 'Ständchen stoppen'; $('song').setAttribute('aria-pressed', 'true');
+  const beat = .52, t0 = ac.currentTime + .15;
+  let b = 0;
+  tune.forEach((line, li) => line.forEach(([m, d], si) => {
+    tone(m, t0 + b * beat, d * beat * .95, .22, 'triangle');
+    songTimers.push(setTimeout(() => showLyric(li, si), (b * beat + .15) * 1000));
+    b += d;
+  }));
+  let bb = 0;
+  for (const [m, d] of bass) { tone(m, t0 + bb * beat, d * beat * .9, .08, 'sine'); bb += d; }
+  songTimers.push(setTimeout(stopSong, (b * beat + 1.2) * 1000));
+}
+$('song').addEventListener('click', () => songOn ? stopSong() : playSong());
+
+/* Jubel nach dem Auspusten: Klatschen und „Wooo“-Rufe, alles synthetisch */
+function cheer(c, dest){
+  const nb = c.__nb || (c.__nb = (() => {
+    const b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  })());
+  const t0 = c.currentTime + .05, out = c.createGain(); out.gain.value = .9; out.connect(dest);
+  for (let i = 0; i < 80; i++) {
+    const at = t0 + .15 + Math.random() * 3 * Math.random() ** .3, src = c.createBufferSource(); src.buffer = nb;
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100 + Math.random() * 1500; bp.Q.value = .9;
+    const g = c.createGain(), v = .35 + Math.random() * .35;
+    g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(.001, at + .06);
+    src.connect(bp); bp.connect(g); g.connect(out); src.start(at, Math.random() * 1.5, .08);
+  }
+  for (let i = 0; i < 10; i++) {
+    const at = t0 + Math.random() * .8, base = 420 + Math.random() * 360, dur = 1 + Math.random() * .8;
+    const o = c.createOscillator(); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(base * .8, at); o.frequency.exponentialRampToValueAtTime(base * 1.5, at + .35); o.frequency.exponentialRampToValueAtTime(base * 1.2, at + dur);
+    const vib = c.createOscillator(), vg = c.createGain(); vib.frequency.value = 5 + Math.random() * 2; vg.gain.value = base * .03; vib.connect(vg); vg.connect(o.frequency);
+    const f1 = c.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.value = 1000 + Math.random() * 500; f1.Q.value = 3;
+    const g = c.createGain(); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.2, at + .12); g.gain.linearRampToValueAtTime(.13, at + dur * .7); g.gain.linearRampToValueAtTime(0, at + dur);
+    o.connect(f1); f1.connect(g); g.connect(out); o.start(at); vib.start(at); o.stop(at + dur + .05); vib.stop(at + dur + .05);
+  }
+}
+function jubel(){
+  if (!audio()) return;
+  if (ac.state === 'running') cheer(ac, ac.destination);
+  else ac.resume().then(() => cheer(ac, ac.destination)).catch(() => {});
+}
+// Ständchen startet, sobald der Browser Ton erlaubt (am Handy erst nach dem ersten Tippen)
+const UNLOCK = ['pointerup', 'touchend', 'click', 'keydown'];
+UNLOCK.forEach(ev => addEventListener(ev, () => { if (ac && ac.state !== 'running') ac.resume().catch(() => {}); }, true));
+function autoSong(){
+  if (audio() && ac.state === 'running') { playSong(); return; }
+  const off = () => UNLOCK.forEach(ev => removeEventListener(ev, go, true));
+  const go = e => {
+    if (e.target.closest && e.target.closest('#song')) { off(); return; }
+    if (!audio()) return;
+    ac.resume().then(() => { if (ac.state === 'running' && !songStarted) { off(); playSong(); } }).catch(() => {});
+  };
+  UNLOCK.forEach(ev => addEventListener(ev, go, true));
+}
+autoSong();
+
+/* Auspusten mit Startampel: jede Ampel-Leuchte = 20 % geschafft, dann „Lights out!“ */
+const hold = $('hold'), holdTxt = $('holdTxt'), lamps = [...$('gantry').children];
+const cheers = ['Lights out – alle 37 aus!', 'Perfekter Start: 37 von 37!', 'Und los geht’s, Gent – alle Kerzen aus!'];
+let outAt = 0, litShown = -1;
+function setBtn(){
+  const p = Math.min(1, held / HOLD);
+  hold.style.setProperty('--p', p);
+  if (done) holdTxt.textContent = 'Ausgepustet!';
+  else if (holding) holdTxt.innerHTML = `Pusten … <span class="count">${((HOLD - held) / 1000).toFixed(1).replace('.', ',')}</span> s`;
+  else holdTxt.textContent = 'Halten zum Auspusten';
+  const lit = done ? (performance.now() < outAt ? 5 : 0) : holding ? Math.min(5, Math.floor(p * 5 + 1e-6)) : 0;
+  if (lit !== litShown) { lamps.forEach((l, i) => l.classList.toggle('on', i < lit)); litShown = lit; }
+}
+function start(e, fromMic){
+  if (done) return;
+  HOLD = fromMic ? HOLD_MIC : HOLD_BTN;
+  if (e) e.preventDefault();
+  askMotion(); audio();
+  holding = true; $('wish').textContent = '';
+  try { hold.setPointerCapture && e && e.pointerId != null && hold.setPointerCapture(e.pointerId); } catch (_) {}
+}
+function stop(){
+  if (!holding) return;
+  holding = false;
+  if (!done) {
+    const out = C.filter(c => !c.lit).length;
+    held = 0;
+    for (const c of C) if (!c.lit) c.relight = .3 + Math.random() * 1.4;
+    const need = HOLD === HOLD_MIC ? 'Puste eine volle Sekunde.' : 'Halte volle 3 Sekunden.';
+    $('wish').textContent = out ? `Frühstart! ${out} ${out === 1 ? 'Kerze war' : 'Kerzen waren'} schon aus – aber es sind Trickkerzen. ${need}` : (HOLD === HOLD_MIC ? 'Frühstart! Länger pusten – eine volle Sekunde.' : 'Frühstart! Länger drücken – volle 3 Sekunden.');
+  }
+  setBtn();
+}
+function finish(){
+  done = true; holding = false; outAt = performance.now() + 600;
+  for (const c of C) if (c.lit) extinguish(c);
+  hold.disabled = true;
+  $('wish').textContent = 'Alle fünf Lichter an …';
+  setTimeout(() => {
+    jubel();
+    $('wish').textContent = cheers[Math.floor(Math.random() * cheers.length)];
+    if (!reduce) { burst(innerWidth * .25, innerHeight * .9, 140); burst(innerWidth * .75, innerHeight * .9, 140); }
+  }, 600);
+}
+hold.addEventListener('pointerdown', start);
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => hold.addEventListener(ev, stop));
+hold.addEventListener('contextmenu', e => e.preventDefault());
+hold.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) start(e); });
+hold.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') stop(); });
+hold.addEventListener('blur', stop);
+$('relight').addEventListener('click', () => {
+  done = false; held = 0; holding = false; hold.disabled = false; $('wish').textContent = '';
+  for (const c of C) { c.lit = true; c.hp = 1; c.relight = 0; c.r = .3 + Math.random() * .75; }
+  setBtn();
+});
+
+/* Mikrofon: echtes Pusten zählt wie Gedrückthalten */
+let mic = null, micOn = false, micHold = false, lastBlow = -1e9;
+const MIC_LOW = 150, MIC_RMS = .1;
+async function startMic(){
+  const btn = $('mic');
+  if (micOn) return;
+  try {
+    if (!audio()) throw 0;
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } });
+    const src = ac.createMediaStreamSource(stream), an = ac.createAnalyser();
+    an.fftSize = 1024; an.smoothingTimeConstant = .2; src.connect(an);
+    mic = { an, f: new Uint8Array(an.frequencyBinCount), w: new Float32Array(an.fftSize) };
+    micOn = true; btn.textContent = 'Mikrofon ist an – jetzt pusten!'; btn.disabled = true;
+  } catch (_) { btn.textContent = 'Mikrofon nicht verfügbar'; btn.disabled = true; }
+}
+$('mic').addEventListener('click', startMic);
+function micBlowing(now){
+  if (!micOn) return false;
+  mic.an.getByteFrequencyData(mic.f); mic.an.getFloatTimeDomainData(mic.w);
+  const nb = Math.max(2, Math.round(200 / (ac.sampleRate / mic.an.fftSize)));
+  let low = 0; for (let i = 1; i <= nb; i++) low += mic.f[i]; low /= nb;
+  let s = 0; for (const v of mic.w) s += v * v;
+  if (low > MIC_LOW && Math.sqrt(s / mic.w.length) > MIC_RMS) lastBlow = now;
+  return now - lastBlow < 400;
+}
+
+/* Startbildschirm: das Tippen gibt den Ton frei, das Ständchen startet über autoSong() */
+const splash = $('splash');
+document.documentElement.style.overflow = 'hidden';
+$('party').addEventListener('click', () => {
+  askMotion(); audio();
+  document.documentElement.style.overflow = '';
+  splash.classList.add('out');
+  if (!reduce) { burst(innerWidth * .3, innerHeight * .75, 90); burst(innerWidth * .7, innerHeight * .75, 90); }
+  setTimeout(() => splash.remove(), reduce ? 0 : 500);
+});
+
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const blow = micBlowing(now);
+  if (blow && !holding && !done) { start(null, true); micHold = true; }
+  else if (micHold && !blow) { micHold = false; stop(); }
+  if (holding && !done) { held += dt * 1000; if (held >= HOLD) { held = HOLD; finish(); } }
+  physics(dt); draw(); setBtn();
+  requestAnimationFrame(loop);
+}
+setBtn(); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
